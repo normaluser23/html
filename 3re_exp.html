@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Basics - Exp 03</title>
+    <style>
+        body {
+            font-family: Consolas;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+        }
+        h2 { color: #4fc1ff; }
+        .label { color: #dcdcaa; }
+        .val { color: #b5cea8; }
+    </style>
+</head>
+<body>
+
+<h2>JavaScript Basics - Output</h2>
+<div id="output"></div>
+
+<script>
+const out = document.getElementById("output");
+
+function show(label, value) {
+    let p = document.createElement("div");
+    p.innerHTML = `<span class="label">${label}:</span>
+                   <span class="val">${value}</span>`;
+    out.appendChild(p);
+}
+
+// 1. Operators
+let a = 12, b = 5;
+show("a + b", a + b);
+show("a % b", a % b);
+show("a * 2", a * 2);
+show("a > b && b > 0", a > b && b > 0);
+show("a === 12", a === 12);
+
+// 2. Control Flow
+let marks = 78;
+let grade = marks >= 90 ? "A" : marks >= 75 ? "B" : marks >= 60 ? "C" : "D";
+show("Grade for 78 marks", grade);
+
+let dayName = ["Monday", "Tuesday", "Wednesday"][2];
+show("Day 3 is", dayName);
+
+let sum = 0;
+for (let i = 1; i <= 5; i++) sum += i;
+show("Sum 1 to 5 (for loop)", sum);
+
+let n = 5, fact = 1;
+while (n > 1) fact *= n--;
+show("Factorial of 5 (while loop)", fact);
+
+// 3. Arrays
+let fruits = ["mango", "apple", "grapes", "banana"];
+show("Original array", fruits.join(", "));
+fruits.push("orange");
+show("After push('orange')", fruits.join(", "));
+fruits.pop();
+show("After pop()", fruits.join(", "));
+show("Array after map (uppercase)", fruits.map(f => f.toUpperCase()).join(", "));
+show("Filter (length > 5)", fruits.filter(f => f.length > 5).join(", "));
+show("Sorted array", [...fruits].sort().join(", "));
+
+// 4. Functions
+function add(x, y) { return x + y; }
+const greet = (name = "Guest") => `Hello, ${name}!`;
+function total(...nums) { return nums.reduce((a, b) => a + b, 0); }
+
+show("add(4, 6)", add(4, 6));
+show("greet()", greet());
+show("greet('Ananya')", greet("Ananya"));
+show("total(1,2,3,4,5)", total(1, 2, 3, 4, 5));
+
+// 5. String Manipulation
+let str = " Full Stack Web Development ";
+show("Original string", str);
+show("trim()", str.trim());
+show("toLowerCase()", str.trim().toLowerCase());
+show("split(' ')", str.trim().split(" ").join(" / "));
+show("slice(0, 4)", str.trim().slice(0, 4));
+show("replace('Web','Mobile')", str.trim().replace("Web", "Mobile"));
+show("Template literal", `Student: ${greet("Ananya")} Marks: ${marks}`);
+</script>
+
+</body>
+</html>
