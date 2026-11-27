@@ -1,0 +1,18 @@
+# Render.com Blueprint - deploys the Exp 11 MERN app as a single Web Service.
+# The Express server serves both the API and the built React frontend,
+# so only one service is needed (no separate static site).
+
+services:
+  - type: web
+    name: ananya-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        sync: false        # set manually in the Render dashboard (secret)
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
